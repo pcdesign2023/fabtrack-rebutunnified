@@ -1,0 +1,16 @@
+/* Custom styles to fix sidebar scrolling */
+.main-sidemenu {
+    height: calc(100vh - 70px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+.app-sidebar {
+    height: 100vh !important;
+    overflow: hidden !important;
+}
+
+/* Ensure sidebar items are fully visible */
+.side-menu {
+    padding-bottom: 50px !important;  /* Add padding at bottom to ensure last items are visible when scrolling */
+} 

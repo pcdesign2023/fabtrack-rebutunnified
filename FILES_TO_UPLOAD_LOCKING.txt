@@ -1,0 +1,37 @@
+# Files to Upload for Rebut Hors Production Locking System
+
+## Database Migration
+database/migrations/2025_10_24_115620_add_status_and_updated_by_to_rebut_hors_prod_table.php
+
+## Model Files
+app/Models/RebutHorsProd.php
+
+## Controller Files
+app/Http/Controllers/RebutHorsProdController.php
+
+## View Files
+resources/views/rebut-hors-prod/index.blade.php
+
+## Route Files
+routes/web.php
+
+## Deployment Scripts
+deploy_rebut_locking.sh
+REBUT_HORS_PROD_LOCKING_DEPLOYMENT.md
+
+## Summary
+Total files to upload: 6 files
+- 1 Migration file
+- 1 Model file  
+- 1 Controller file
+- 1 View file
+- 1 Route file
+- 1 Deployment script
+
+## Upload Instructions
+1. Upload all files to their respective directories on your production server
+2. Run the migration: php artisan migrate --path=database/migrations/2025_10_24_115620_add_status_and_updated_by_to_rebut_hors_prod_table.php
+3. Clear caches: php artisan cache:clear && php artisan config:clear && php artisan route:clear && php artisan view:clear
+4. Set permissions: chmod -R 755 storage bootstrap/cache
+5. Restart web server
+6. Test the locking functionality

@@ -1,0 +1,40 @@
+REBUT HORS PRODUCTION - FILES TO UPLOAD TO PRODUCTION
+========================================================
+
+1. DATABASE MIGRATIONS
+   - database/migrations/2025_10_23_184404_create_rebut_hors_prod_table.php
+   - database/migrations/2025_10_23_185145_add_created_by_to_rebut_hors_prod_table.php
+   - database/migrations/2025_10_23_191121_add_demandeur_to_rebut_hors_prod_table.php
+
+2. MODEL
+   - app/Models/RebutHorsProd.php
+
+3. CONTROLLER
+   - app/Http/Controllers/RebutHorsProdController.php
+
+4. VIEWS (Create directory first: resources/views/rebut-hors-prod/)
+   - resources/views/rebut-hors-prod/index.blade.php
+   - resources/views/rebut-hors-prod/create.blade.php
+   - resources/views/rebut-hors-prod/edit.blade.php
+   - resources/views/rebut-hors-prod/show.blade.php
+
+5. UPDATED FILES
+   - routes/web.php (add rebut-hors-prod routes)
+   - resources/views/layouts/main-sidebar.blade.php (add menu item)
+
+6. DEPLOYMENT SCRIPT
+   - deploy_rebut_hors_prod.sh (run this on production server)
+
+UPLOAD INSTRUCTIONS:
+===================
+
+1. Upload all files to their respective directories on production
+2. Create the directory: mkdir -p resources/views/rebut-hors-prod/
+3. Set proper permissions: chmod +x deploy_rebut_hors_prod.sh
+4. Run the deployment script: ./deploy_rebut_hors_prod.sh
+
+VERIFICATION:
+=============
+- Check routes: php artisan route:list | grep rebut
+- Check table: php artisan tinker (then: Schema::hasTable('rebut_hors_prod'))
+- Access URL: /rebut-hors-prod

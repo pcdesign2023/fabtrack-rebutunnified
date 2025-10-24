@@ -1,0 +1,31 @@
+# Files to Upload for Unified Rebut System Deployment
+
+## Database Migrations
+database/migrations/2025_10_24_192627_add_status_to_rebut_laquage_table.php
+database/migrations/2025_10_24_192632_add_status_to_serigraphie_rebuts_table.php
+database/migrations/2025_10_24_192637_add_status_to_conformity_details_table.php
+
+## Model Files
+app/Models/RebutLaquage.php
+app/Models/SerigraphieRebut.php
+app/Models/ConformityDetail.php
+
+## Controller Files
+app/Http/Controllers/UnifiedRebutController.php
+
+## View Files
+resources/views/unified-rebut/index.blade.php
+
+## Route Updates
+routes/web.php
+
+## Navigation Updates
+resources/views/layouts/main-sidebar.blade.php
+
+## Deployment Commands
+php artisan migrate --path=database/migrations/2025_10_24_192627_add_status_to_rebut_laquage_table.php
+php artisan migrate --path=database/migrations/2025_10_24_192632_add_status_to_serigraphie_rebuts_table.php
+php artisan migrate --path=database/migrations/2025_10_24_192637_add_status_to_conformity_details_table.php
+php artisan route:clear
+php artisan config:clear
+php artisan view:clear
