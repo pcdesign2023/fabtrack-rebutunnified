@@ -19,7 +19,8 @@ class RebutLaquageController extends Controller
             'OFID',
             'client',
             'commande',
-            'quantite_planifie'
+            'quantite_planifie',
+            'created_at'
         ])
         ->distinct()
         ->orderBy('created_at', 'desc')
